@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>360 Degree Labour</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* BODY */
+body {
+    background: #f8f9fc;
+    color: #333;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.navbar h2 {
+    color: #2a7de1;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+}
+
+.nav-links a:hover {
+    color: #2a7de1;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        rgba(255,255,255,0.6),
+        rgba(255,255,255,0.6)
+    ),
+    url("img/1background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+}
+
+.logo {
+    width: 420px;
+    margin-bottom: 20px;
+    mix-blend-mode: multiply;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #2a7de1;
+}
+
+.btn {
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: #2a7de1;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* ABOUT */
+.about-section {
+    padding: 120px 20px;
+    background: linear-gradient(
+        rgba(255,255,255,0.75),
+        rgba(255,255,255,0.75)
+    ),
+    url("img/2background.jpg");
+
+    background-size: cover;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+    gap: 40px;
+    padding: 0 40px;
+}
+
+.about-text {
+    max-width: 520px;
+}
+
+.about-highlight {
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    color: #2a7de1;
+}
+
+.about-text p {
+    color: #555;
+    line-height: 1.7;
+}
+
+.about-image {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.about-image img {
+    width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+/* SERVICES */
+.services-section {
+    padding: 120px 20px;
+    text-align: center;
+    background: linear-gradient(
+        rgba(255,255,255,0.8),
+        rgba(255,255,255,0.8)
+    ),
+    url("img/2background.jpg");
+}
+
+.services-section h2 {
+    font-size: 36px;
+    margin-bottom: 50px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.premium-card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 280px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.premium-card h3 {
+    color: #2a7de1;
+}
+
+.premium-card p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #555;
+}
+
+.premium-card:hover {
+    transform: translateY(-10px);
+}
+
+/* CONTACT */
+.contact-section {
+    padding: 120px 20px;
+    background: linear-gradient(
+        rgba(255,255,255,0.85),
+        rgba(255,255,255,0.85)
+    ),
+    url("img/2background.jpg");
+}
+
+.contact-wrapper {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.contact-left {
+    flex: 1;
+}
+
+.contact-left h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.contact-left p {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.contact-left a {
+    color: #2a7de1;
+    text-decoration: none;
+}
+
+.contact-left a:hover {
+    text-decoration: underline;
+}
+
+.contact-form {
+    flex: 1;
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form select {
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid #ccc;
+}
+
+.submit-btn {
+    padding: 14px;
+    background: #2a7de1;
+    color: white;
+    border-radius: 30px;
+    border: none;
+}
+
+/* MOBILE */
+@media(max-width:768px) {
+    .about-container,
+    .contact-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-image {
+        justify-content: center;
+    }
+
+    .about-image img {
+        width: 90%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>360 Labour</h2>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <img src="img/logo.png" class="logo">
+        <h1>Workforce Solutions You Can Trust</h1>
+        <br>
+        <a href="#about" class="btn">Explore</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+    <div class="about-container">
+
+        <div class="about-text">
+            <h2 class="about-highlight">
+                Real workers. Real reliability. Real results.<br>
+                No shortcuts — just solid workforce solutions.
+            </h2>
+
+            <p>
+                At 360 Labour, we connect businesses with dependable, skilled workers 
+                across hospitality, agriculture, and meat processing industries.
+            </p>
+        </div>
+
+        <div class="about-image">
+            <img src="img/3image.jpg">
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+    <h2>Our Services</h2>
+
+    <div class="cards">
+
+        <div class="premium-card">
+            <div class="icon">🍽️</div>
+            <h3>Hospitality Staffing</h3>
+            <p>Staff for hotels, restaurants, and events.</p>
+        </div>
+
+        <div class="premium-card">
+            <div class="icon">🌾</div>
+            <h3>Agriculture Workforce</h3>
+            <p>Workers for farming and seasonal operations.</p>
+        </div>
+
+        <div class="premium-card">
+            <div class="icon">🏭</div>
+            <h3>Meat Processing Labour</h3>
+            <p>Skilled labour for production lines.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+    <div class="contact-wrapper">
+
+        <div class="contact-left">
+            <h2>Get Workforce Solutions Today</h2>
+
+            <p>Partner with us to access skilled, reliable workers across industries.</p>
+
+            <p><strong>Email:</strong> 
+                <a href="mailto:vnausptyltd@gmail.com">vnausptyltd@gmail.com</a>
+            </p>
+
+            <p><strong>Phone:</strong> 
+                <a href="tel:0439836666">0439 836 666</a>
+            </p>
+        </div>
+
+        <div class="contact-form">
+            <input type="text" placeholder="First Name">
+            <input type="text" placeholder="Last Name">
+            <input type="text" placeholder="Business Name">
+            <input type="text" placeholder="Mobile Number">
+            <input type="email" placeholder="Email">
+
+            <select>
+                <option>Select Service</option>
+                <option>Hospitality</option>
+                <option>Agriculture</option>
+                <option>Meat Processing</option>
+            </select>
+
+            <button class="submit-btn">Submit</button>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
